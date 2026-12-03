@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schrödinger's Wallet ($WALLET)</title>
+  <meta name="description" content="Schrödinger's Wallet ($WALLET) — Your coins are both safe and stolen until someone looks." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='8' width='22' height='32' rx='4' transform='rotate(-12 25 24)' fill='%2344E588' stroke='%2368182A' stroke-width='4'/%3E%3Crect x='28' y='6' width='22' height='34' rx='4' transform='rotate(14 39 23)' fill='%2344E588' stroke='%2368182A' stroke-width='4'/%3E%3Crect x='8' y='24' width='48' height='32' rx='8' fill='%23EC8424' stroke='%2368182A' stroke-width='4.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <header class="minimal-header">
+      <h1 class="title">Schrödinger’s Wallet <span class="ticker">$WALLET</span></h1>
+    </header>
+
+    <!-- Fixed hover hitbox: hovering completely removes the entire wallet -->
+    <div
+      class="wallet-hitbox"
+      id="wallet-hitbox"
+      role="img"
+      tabindex="0"
+      aria-label="Animated wallet containing cash, Bitcoin, and Solana. Hovering completely removes the wallet."
+    >
+      <div class="wallet-wrapper" id="wallet-wrapper">
+        <svg
+          class="wallet-svg"
+          viewBox="0 0 600 580"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <!-- Solana Logo & Rim Gradients -->
+            <linearGradient id="solGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9945FF"/>
+              <stop offset="50%" stop-color="#03E1FF"/>
+              <stop offset="100%" stop-color="#14F195"/>
+            </linearGradient>
+            <linearGradient id="solEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7B2FE0"/>
+              <stop offset="100%" stop-color="#0DA86B"/>
+            </linearGradient>
+            <linearGradient id="solFace" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#221B38"/>
+              <stop offset="100%" stop-color="#100D1B"/>
+            </linearGradient>
+
+            <!-- Bitcoin Coin Gradients -->
+            <linearGradient id="btcEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E5830E"/>
+              <stop offset="100%" stop-color="#B85F00"/>
+            </linearGradient>
+            <linearGradient id="btcFace" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#FFD94A"/>
+              <stop offset="48%" stop-color="#F7931A"/>
+              <stop offset="100%" stop-color="#E47E0A"/>
+            </linearGradient>
+            <linearGradient id="btcRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE680"/>
+              <stop offset="100%" stop-color="#FFBB24"/>
+            </linearGradient>
+
+            <!-- Clip for front leather diagonal shadow -->
+            <clipPath id="frontFlapClip">
+              <path d="M174 218 L382 282 C394 286 401 296 400 309 L388 434 C387 446 376 454 364 450 L175 391 C163 387 157 377 158 364 L169 229 C170 222 172 218 174 218 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- ============================================================
+               GROUND SHADOWS (exact 3-oval style from reference)
+               ============================================================ -->
+          <g class="ground-shadow">
+            <ellipse cx="168" cy="498" rx="23" ry="4.2" fill="#EAE2E6"/>
+            <ellipse cx="309" cy="498" rx="108" ry="14" fill="#EAE2E6"/>
+            <ellipse cx="454" cy="498" rx="24" ry="4.2" fill="#EAE2E6"/>
+          </g>
+
+          <!-- ============================================================
+               MAIN FLOATING WALLET + BILLS GROUP
+               ============================================================ -->
+          <g class="wallet-bob">
+
+            <!-- Back Half of Open Bifold Wallet (Right Side) -->
+            <g class="wallet-back">
+              <!-- Back Outer Thick Edge (Burgundy-Brown) -->
+              <path
+                d="M196 204 L440 219 C454 220 463 230 462 244 L452 384 C451 398 439 408 425 407 L388 403 L398 272 L192 222 Z"
+                fill="#A53A26"
+                stroke="#68182A"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+              <!-- Inner Right Leather Wall -->
+              <path
+                d="M196 208 L428 224 C440 225 448 234 447 246 L437 388 C436 400 426 408 414 406 L384 401 L392 280 L194 224 Z"
+                fill="#CE651F"
+                stroke="#68182A"
+                stroke-width="5.5"
+                stroke-linejoin="round"
+              />
+              <!-- Inner Wallet Cavity / Fold Pocket -->
+              <path
+                d="M180 210 C186 200 202 199 218 202 L432 219 C443 220 450 228 449 237 C448 244 440 248 429 247 L235 232 L180 218 Z"
+                fill="#F5A03D"
+                stroke="#68182A"
+                stroke-width="5.5"
+                stroke-linejoin="round"
+              />
+              <!-- Deep Dark Pocket Slot Inside -->
+              <path
+                d="M214 214 L428 229 C435 230 438 235 431 238 L246 227 Z"
+                fill="#8E2B22"
+                stroke="#68182A"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+            </g>
+
+            <!-- ============================================================
+                 TWO GREEN DOLLAR BILLS STICKING OUT (Exact Reference Style)
+                 ============================================================ -->
+            <!-- Left Dollar Bill (Tilted Left) -->
+            <g class="bill-left">
+              <g transform="translate(160, 102) rotate(-20)">
+                <!-- Outer White Rim + Dark Burgundy Outline -->
+                <rect x="0" y="0" width="124" height="200" rx="14" fill="#FFFFFF" stroke="#68182A" stroke-width="6"/>
+                <!-- Vibrant Green Outer Frame -->
+                <rect x="8" y="8" width="108" height="184" rx="8" fill="#18B463"/>
+                <!-- Mint Inner Bill Area with Scalloped Corner Cutouts -->
+                <path
+                  d="M32 18 H92 C92 28 100 35 107 35 V165 C100 165 92 172 92 182 H32 C32 172 24 165 17 165 V35 C24 35 32 28 32 18 Z"
+                  fill="#44E588"
+                  stroke="#68182A"
+                  stroke-width="3.5"
+                  stroke-linejoin="round"
+                />
+                <!-- Small Green Top Dot -->
+                <circle cx="62" cy="48" r="8" fill="#18B463"/>
+                <!-- Center Dollar Emblem Circle -->
+                <circle cx="62" cy="112" r="27" fill="#18B463"/>
+                <!-- Dollar Sign -->
+                <text
+                  x="62"
+                  y="124"
+                  text-anchor="middle"
+                  fill="#44E588"
+                  font-family="Fredoka, sans-serif"
+                  font-weight="700"
+                  font-size="38"
+                >$</text>
+              </g>
+            </g>
+
+            <!-- Right Dollar Bill (Tallest, Tilted Right) -->
+            <g class="bill-right">
+              <g transform="translate(334, 46) rotate(20)">
+                <!-- Outer White Rim + Dark Burgundy Outline -->
+                <rect x="0" y="0" width="132" height="224" rx="15" fill="#FFFFFF" stroke="#68182A" stroke-width="6"/>
+                <!-- Vibrant Green Outer Frame -->
+                <rect x="8" y="8" width="116" height="208" rx="9" fill="#18B463"/>
+                <!-- Mint Inner Bill Area with Scalloped Corner Cutouts -->
+                <path
+                  d="M34 18 H98 C98 29 106 37 114 37 V187 C106 187 98 195 98 206 H34 C34 195 26 187 18 187 V37 C26 37 34 29 34 18 Z"
+                  fill="#44E588"
+                  stroke="#68182A"
+                  stroke-width="3.5"
+                  stroke-linejoin="round"
+                />
+                <!-- Small Green Top Dot -->
+                <circle cx="66" cy="52" r="8.5" fill="#18B463"/>
+                <!-- Center Dollar Emblem Circle -->
+                <circle cx="66" cy="122" r="29" fill="#18B463"/>
+                <!-- Dollar Sign -->
+                <text
+                  x="66"
+                  y="135"
+                  text-anchor="middle"
+                  fill="#44E588"
+                  font-family="Fredoka, sans-serif"
+                  font-weight="700"
+                  font-size="40"
+                >$</text>
+              </g>
+            </g>
+
+            <!-- ============================================================
+                 WALLET FRONT FLAP (Overlaps bottom of bills cleanly)
+                 ============================================================ -->
+            <g class="wallet-front">
+              <!-- Inner Orange Lip visible right above front flap -->
+              <path
+                d="M174 222 C173 206 184 199 201 204 L398 265 C412 270 419 282 418 298 L404 434 C402 450 388 460 372 455 L178 394 C164 390 156 378 158 362 Z"
+                fill="#A53A26"
+                stroke="#68182A"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+
+              <!-- Top Highlight Rim of Front Flap -->
+              <path
+                d="M178 214 C182 206 193 205 204 209 L392 268 C403 272 409 281 408 293 L396 428 C395 442 383 451 370 447 L180 388 L174 224 Z"
+                fill="#F49A3E"
+                stroke="#68182A"
+                stroke-width="5.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- Main Front Leather Face -->
+              <path
+                d="M174 218 L382 282 C394 286 401 296 400 309 L388 434 C387 446 376 454 364 450 L175 391 C163 387 157 377 158 364 L169 229 C170 222 172 218 174 218 Z"
+                fill="#EC8424"
+                stroke="#68182A"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+
+              <!-- Warm Curved Shadow Sweep on Lower-Right of Front Flap (just like reference!) -->
+              <path
+                d="M158 364 C248 392 332 356 404 286 L402 462 L152 408 Z"
+                fill="#CF641E"
+                clip-path="url(#frontFlapClip)"
+              />
+
+              <!-- Re-stroke Clean Outer Burgundy Border over Shadow -->
+              <path
+                d="M174 218 L382 282 C394 286 401 296 400 309 L388 434 C387 446 376 454 364 450 L175 391 C163 387 157 377 158 364 L169 229 C170 222 172 218 174 218 Z"
+                fill="none"
+                stroke="#68182A"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+
+              <!-- Subtle Top Spine Highlight Curve -->
+              <path
+                d="M180 212 C188 207 196 208 205 211"
+                stroke="#FFFFFF"
+                stroke-opacity="0.7"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Crisp Off-White Dashed Stitching along Front Flap -->
+              <path
+                d="M174 233 L376 296 C384 298 388 304 387 313 L377 424 C376 433 369 438 361 435 L176 377"
+                fill="none"
+                stroke="#F5DFD6"
+                stroke-width="3.8"
+                stroke-linecap="round"
+                stroke-dasharray="10 10"
+              />
+            </g>
+          </g>
+
+          <!-- ============================================================
+               FLOATING LEFT COIN: BITCOIN (₿) — 3D Tilted Coin
+               ============================================================ -->
+          <g class="coin-btc">
+            <g transform="translate(154, 274) rotate(-22)">
+              <!-- 3D Extruded Back Coin Thickness -->
+              <ellipse cx="9" cy="0" rx="28" ry="44" fill="url(#btcEdge)"/>
+              <!-- Front Coin Rim -->
+              <ellipse cx="0" cy="0" rx="28" ry="44" fill="url(#btcRim)"/>
+              <!-- Inner Recessed Bitcoin Orange Face -->
+              <ellipse cx="0" cy="0" rx="20" ry="33" fill="url(#btcFace)"/>
+              <!-- Subtle Specular Gloss Arc -->
+              <path d="M-11 -24 C-16 -14 -16 6 -11 20" stroke="#FFF4B8" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Crisp Bitcoin ₿ Symbol (scaled for 3D coin perspective) -->
+              <g transform="scale(0.68, 1) translate(0, 1)">
+                <path
+                  d="M-5 -20 V-14 M5 -20 V-14 M-5 14 V20 M5 14 V20 M-12 -14 H4 C11 -14 15 -10 15 -5 C15 -1 12 1 8 2 C13 3 16 6 16 11 C16 16 11 19 4 19 H-12 Z M-5 -9 V0 H3 C7 0 9 -2 9 -4.5 C9 -7 7 -9 3 -9 Z M-5 4 V14 H4 C8 14 10 12 10 9 C10 6 8 4 4 4 Z"
+                  fill="#FFFFFF"
+                  stroke="#FFFFFF"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+          </g>
+
+          <!-- ============================================================
+               FLOATING RIGHT COIN: SOLANA (SOL) — 3D Tilted Coin
+               ============================================================ -->
+          <g class="coin-sol">
+            <g transform="translate(492, 168) rotate(26)">
+              <!-- 3D Extruded Back Coin Thickness -->
+              <ellipse cx="-9" cy="0" rx="27" ry="46" fill="url(#solEdge)"/>
+              <!-- Front Coin Iridescent Rim -->
+              <ellipse cx="0" cy="0" rx="27" ry="46" fill="url(#solGrad)"/>
+              <!-- Inner Dark Solana Face -->
+              <ellipse cx="0" cy="0" rx="19.5" ry="35" fill="url(#solFace)"/>
+              <!-- Iconic 3-Bar Solana Logo (scaled for 3D coin perspective) -->
+              <g transform="scale(0.62, 1) translate(-18, -17)">
+                <!-- Top Bar -->
+                <path d="M6 2 L35 2 C36.2 2 36.8 3.4 36 4.3 L30.8 10 C30.4 10.4 29.8 10.7 29.2 10.7 L1 10.7 C-0.2 10.7 -0.8 9.3 0 8.4 L5.2 2.7 C5.6 2.3 6.2 2 6.8 2 Z" fill="url(#solGrad)"/>
+                <!-- Middle Bar (Reversed Slant) -->
+                <path d="M1 14 L30 14 C30.6 14 31.2 14.3 31.6 14.7 L36.8 20.4 C37.6 21.3 37 22.7 35.8 22.7 L6.8 22.7 C6.2 22.7 5.6 22.4 5.2 22 L0 16.3 C-0.8 15.4 -0.2 14 1 14 Z" fill="url(#solGrad)"/>
+                <!-- Bottom Bar -->
+                <path d="M6 26 L35 26 C36.2 26 36.8 27.4 36 28.3 L30.8 34 C30.4 34.4 29.8 34.7 29.2 34.7 L1 34.7 C-0.2 34.7 -0.8 33.3 0 32.4 L5.2 26.7 C5.6 26.3 6.2 26 6.8 26 Z" fill="url(#solGrad)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <footer class="minimal-footer">
+      <p class="tagline">Your coins are both safe and stolen until someone looks.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
